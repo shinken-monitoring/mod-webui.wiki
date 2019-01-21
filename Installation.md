@@ -1,3 +1,26 @@
+## Installing for Alignak
+
+Using the Web UI for Alignak is quite easy ;) You must install the Web UI with one of the recommended method (see hereunder). Once installed, all the UI source code is located in the */var/lib/shinken/modules/webui2* directory but this directory is not known in the Python path ... and, thus, Alignak will not be able to load this as a module.
+
+To make the UI usable by an Algnak broker you simple must copy the installation directory to a Python path known directory (eg. */usr/local/lib/python2.7/dist-packages*). 
+
+Assuming you already installed from Shinken.IO, you simply need to copy the installed directory to another directory 
+```
+$ sudo cp -R /var/lib/shinken/modules/webui2 /usr/local/lib/python2.7/dist-packages/alignak_webui
+```
+Then you must configure an Alignak broker to load this module and configure the module:
+```
+$ sudo vi alignak.d/daemons.ini
+
+  [daemon.broker-master]
+  ; Modules
+  modules=webui,ui-graphite2
+  ; Note the webui module, and modules for the webui are also declared here!
+```
+
+The Web UI configuration file is located in the *etc/alignak.d/alignak-module-webui.ini* of the project repository. This file must be copied in the *alignak.d* directory to be loaded on Alignak start.
+
+
 ## From the shinken.IO
 
 The easiest solution to set up the Shinken WebUI is to use the CLI *shinken install* which will install from [Shinken.IO](http://shinken.io/).
