@@ -1,1 +1,1 @@
-![Shinken logo](https://github.com/shinken-monitoring/mod-webui/blob/master/doc/logo_xxs.png) - **Shinken Web User Interface, version 2.1+**, ©2011-2016
+![Shinken logo](https://github.com/shinken-monitoring/mod-webui/blob/develop/doc/logo_xxs.png) - **Shinken Web User Interface, version 2.1+**, ©2011-2016
