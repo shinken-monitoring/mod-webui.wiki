@@ -2,15 +2,16 @@
 
 The Web UI embeds its own Web server [Python Bottle](http://bottlepy.org/docs/dev/index.html). This built-in non-threading HTTP server is based on wsgiref WSGIServer may become a performance bottleneck when server load increases. It is recommended, at least, to install an alternative multi-threaded server like [CherryPy](http://www.cherrypy.org/) which is also recommended as a dependency for the Shinken framework.
 
-A simple installation of the Python package is enough and no extra-configuration is necessary fot CherryPy to be used as a backend server for the Web UI.
+A simple installation of the Python package is enough and no extra-configuration is necessary for using CherryPy as a backend server for the Web UI.
 ```
-pip install CherryPy
+sudo pip install CherryPy
 ```
 
 # Using nginx as a frontend server
 Using a reverse proxy server as a frontend for the Web UI allows to improve performances especially for static files (javascript, css, ...). The configuration is very easy with nginx.
 ```
    # Install nginx
+   sudo su
    apt-get install nginx
 
    # Delete default virtual host
@@ -24,7 +25,7 @@ Using a reverse proxy server as a frontend for the Web UI allows to improve perf
    ln -s /etc/nginx/sites-available/shinken /etc/nginx/site-enabled/shinken
 
    # Restart nginx
-   /etc/init.d/nginx restart
+   service nginx restart
 ```
 
 ## nginx HTTP configuration
